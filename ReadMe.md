@@ -1,5 +1,7 @@
 # Animal Classification Sample
 
+<img src="images/microcontrollers-with-cortex-m-animal-classification.jpeg" alt="Animal Classification with Arm Ethos-U" width="600">
+
 Welcome to Arm's Edge AI sample application with Zephyr! 🚀 This sample uses a MobileNetV2 model to distinguish between cats, dogs, and others using TensorFlow Lite Micro.
 
 **No Hardware Required!** 🖥️ Everything runs on the Arm Corstone-300 FVP (Fixed Virtual Platform) simulator - no physical boards are needed.
@@ -11,10 +13,10 @@ This sample showcases seamless AI workload acceleration using Arm's Ethos-U NPU.
 ## Tested Images
 | Image                  | Description                                      |
 |------------------------|--------------------------------------------------|
-| ![Cat Image](images/cat.png)            | A majestic feline friend with not-so-piercing eyes! 🐱         |
-| ![Dog Image](images/dog.png)            | The goodest boy striking a pose! 🐕         |
-| ![Pug Image](images/pug.png)            | An adorable wrinkly pup (proves we work with different dog breeds, not cherry-picked!)! 🐶         |
-| ![Otter Image](images/otter.png)        | An otter that's otterly perfect for testing the "Other" class! 🦦      |
+| <img src="images/cat.png" alt="Cat Image" width="350">            | A majestic feline friend with not-so-piercing eyes! 🐱         |
+| <img src="images/dog.png" alt="Dog Image" width="350">            | The goodest boy striking a pose! 🐕         |
+| <img src="images/pug.png" alt="Pug Image" width="350">            | An adorable wrinkly pup (proves we work with different dog breeds, not cherry-picked!)! 🐶         |
+| <img src="images/otter.png" alt="Otter Image" width="350">        | An otter that's otterly perfect for testing the "Other" class! 🦦      |
 
 All images are 224x224x3 RGB and were quantized to INT8 format for model input. You can examine the raw quantized pixel values in `src/input_data.cpp` to see exactly what numbers the model processes.
 
