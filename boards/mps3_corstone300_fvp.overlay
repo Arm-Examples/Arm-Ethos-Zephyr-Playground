@@ -1,0 +1,26 @@
+/ {
+    /* Keep the same chosen nodes, we just enlarge the regions they point to */
+    chosen {
+        zephyr,console = &uart0;
+        zephyr,shell-uart = &uart0;
+        zephyr,sram  = &dtcm;  /* runtime SRAM (we'll enlarge below) */
+        zephyr,flash = &itcm;  /* link .text/.rodata here; we enlarge it */
+    };
+};
+
+/* Enlarge the memory regions used by this FVP "board" for simulation */
+&itcm {  /* was 512 KiB; make it big so .text/.rodata (incl. model) fits */
+    reg = <0x10000000 DT_SIZE_M(16)>;    /* 16 MiB */
+};
+
+&dtcm {  /* was 512 KiB; give yourself room for stacks/heap/arena pointers, etc. */
+    reg = <0x30000000 DT_SIZE_M(8)>;     /* 8 MiB */
+};
+
+&sram {  /* extra SRAM pool if you want to use it (not strictly required) */
+    reg = <0x11000000 DT_SIZE_M(8)>;     /* 8 MiB */
+};
+
+&isram { /* optional extra internal SRAM region */
+    reg = <0x31000000 DT_SIZE_M(8)>;     /* 8 MiB */
+};
