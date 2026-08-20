@@ -68,13 +68,8 @@ bool get_input(int input_class, TfLiteTensor* input) {
         return false;
     }
 
-#ifdef CONFIG_ETHOS_U
-    for (int i = 0; i < total_elements; ++i) {
-        input->data.uint8[i] = static_cast<uint8_t>(input_data[i] + 128);
-    }
-#else
+    // Bugfix: Both Vela and non-Vela models expect INT8 input in modern TFLite versions.
     memcpy(input->data.int8, input_data, total_elements);
-#endif
     return true;
 }
 
